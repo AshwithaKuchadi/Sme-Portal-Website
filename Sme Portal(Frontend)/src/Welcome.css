@@ -1,0 +1,65 @@
+@keyframes softGlow {
+  0%,
+  100% {
+    text-shadow: 0 0 4px #88f2ff, 0 0 8px #c5fafd;
+    color: #1e3a8a;
+  }
+  50% {
+    text-shadow: 0 0 12px #00d4ff, 0 0 24px #66f0ff;
+    color: #2563eb;
+  }
+}
+
+.welcome-wrapper {
+  width: 100vw;
+  height: 100vh;
+  background-image: url("./assets/bg-image02.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.welcome-card {
+  background-color: rgba(219, 234, 254, 0.9);
+
+  padding: 50px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  max-width: 600px;
+  border: 2px solid #3b82f6;
+}
+
+.welcome-card h1 {
+  font-size: 2.8rem;
+  font-weight: bold;
+  animation: softGlow 3.5s ease-in-out infinite;
+  margin-bottom: 20px;
+  color: #9333ea;
+}
+
+.welcome-card p {
+  font-size: 1.2rem;
+  color: #4a4a4a;
+  margin-bottom: 30px;
+}
+
+.welcome-buttons button {
+  margin: 10px;
+  padding: 12px 28px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: linear-gradient(to right, #3b82f6, #60a5fa);
+  color: white;
+  transition: transform 0.2s, background 0.3s ease;
+}
+
+.welcome-buttons button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(to right, #2563eb, #3b82f6);
+}

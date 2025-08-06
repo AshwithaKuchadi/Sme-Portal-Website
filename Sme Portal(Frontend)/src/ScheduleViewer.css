@@ -1,0 +1,263 @@
+body,
+html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-image: url("./assets/bg-image04.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow-x: hidden;
+}
+
+.viewer-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.viewer-container {
+  width: 120%;
+  max-width: 1200px;
+  padding: 2rem;
+  background: linear-gradient(135deg, #ffffffee, #fdf4ff);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 123, 255, 0.2);
+  animation: borderPulse 4s ease-in-out infinite alternate;
+  overflow-x: auto;
+}
+
+@keyframes borderPulse {
+  0% {
+    box-shadow: 0 0 10px #b415ff, 0 0 20px #b415ff;
+  }
+  100% {
+    box-shadow: 0 0 10px #ff8a00, 0 0 25px #ff8a00;
+  }
+}
+
+.viewer-title {
+  text-align: center;
+  color: #e52e71;
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+}
+
+.viewer-table {
+  width: 100%;
+
+  border-collapse: collapse;
+  background-color: #fff;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.viewer-table thead {
+  background: linear-gradient(to right, #ff8a00, #e52e71);
+  color: white;
+  font-weight: bold;
+}
+
+.viewer-table th,
+.viewer-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.viewer-table tbody tr:hover {
+  background-color: #fdf2f8;
+}
+
+.no-data {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 1.1rem;
+  color: #e11d48;
+  font-weight: 500;
+}
+
+.update-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #ffffffcc;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(255, 138, 0, 0.2);
+  animation: borderPulse 3s ease-in-out infinite alternate;
+}
+
+.update-form label {
+  font-weight: 600;
+  color: #6b21a8;
+  font-size: 1rem;
+}
+
+.update-form input,
+.update-form select,
+.update-form textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e879f9;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background-color: #fffafd;
+}
+
+.update-form input:focus,
+.update-form select:focus,
+.update-form textarea:focus {
+  outline: none;
+  border-color: #fb7185;
+  box-shadow: 0 0 0 3px #fbcfe8;
+}
+
+.update-form button {
+  padding: 12px;
+  background: linear-gradient(to right, #ec4899, #f97316);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.update-form button:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 18px rgba(236, 72, 153, 0.4);
+}
+
+@media (max-width: 768px) {
+  .update-form {
+    padding: 1.2rem;
+    max-width: 95%;
+  }
+
+  .update-form input,
+  .update-form select,
+  .update-form textarea {
+    font-size: 0.95rem;
+  }
+
+  .update-form button {
+    font-size: 0.95rem;
+  }
+}
+
+.month-selector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+  margin-top: 1rem;
+}
+
+.month-selector label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #d946ef;
+  margin-bottom: 0.5rem;
+}
+
+.month-selector input[type="month"] {
+  padding: 10px 14px;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 2px solid #f472b6;
+  background-color: #fff;
+  transition: 0.3s ease;
+}
+
+.month-selector input[type="month"]:focus {
+  border-color: #ec4899;
+  box-shadow: 0 0 0 3px #fbcfe8;
+  outline: none;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding-top: 60px; /* Pushes modal content down */
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* So we can control top spacing */
+  overflow-y: auto;
+  z-index: 999;
+}
+
+.modal-content {
+  background: linear-gradient(135deg, #ffffff, #fdf4ff);
+  padding: 2rem;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 700px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: slideIn 0.3s ease-out;
+  margin-top: 20px; /* Extra space between table and form */
+  position: relative;
+  z-index: 1000;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.update-btn,
+.delete-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.update-btn {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.update-btn:hover {
+  background-color: #2563eb;
+}
+
+.delete-btn {
+  background-color: #ef4444;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #dc2626;
+}

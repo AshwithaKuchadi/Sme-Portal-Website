@@ -1,0 +1,136 @@
+.welcome-container {
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Card */
+.welcome-box {
+  background-color: powderblue;
+  padding: 40px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  max-width: 600px;
+  width: 90%;
+  animation: fadeInUp 0.5s ease;
+}
+
+/* Title */
+.sme-heading {
+  font-size: 38px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3); /* Soft shadow */
+  animation: fadeInZoom 1s ease-out;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+@keyframes fadeInZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Chained roadmap layout */
+.chained-roadmap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  margin-top: 30px;
+}
+
+.chained-step {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+}
+
+.chained-step button {
+  width: 100%;
+  padding: 16px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #4facfe, #00f2fe);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.chained-step button:hover {
+  background: linear-gradient(90deg, #43e97b, #38f9d7);
+  transform: scale(1.05);
+}
+
+/* Connector chain */
+.chained-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 40px;
+  background: #1976d2;
+  transform: translateX(-50%);
+  z-index: -1;
+  border-left: 3px dashed #1976d2;
+}
+
+/* Logout bottom right */
+.logout-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 10;
+}
+
+.logout-button {
+  background: linear-gradient(90deg, #ff6a6a, #ff3d3d);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.logout-button:hover {
+  background: linear-gradient(90deg, #e53935, #c62828);
+  transform: translateY(-2px);
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,194 @@
+/* --- Base --- */
+body,
+html {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(270deg, #9333ea, #14b8a6, #3b82f6);
+  background-size: 600% 600%;
+  animation: backgroundShift 20s ease infinite;
+  height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+@keyframes backgroundShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+.form-container {
+  width: 90%;
+  max-width: 960px;
+  margin: 4rem auto;
+  padding: 2.5rem 3rem;
+  background-color: plum;
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  border: 2px solid #00ffd5;
+  position: relative;
+  box-shadow: 0 0 25px #00fff7, 0 0 60px rgba(0, 255, 247, 0.2);
+  animation: pulseBorder 6s ease-in-out infinite alternate;
+  transition: all 0.3s ease;
+}
+
+@keyframes pulseBorder {
+  0% {
+    box-shadow: 0 0 12px #00fff7, 0 0 30px #3b82f6;
+  }
+  50% {
+    box-shadow: 0 0 18px #9333ea, 0 0 40px #14b8a6;
+  }
+  100% {
+    box-shadow: 0 0 15px #14b8a6, 0 0 30px #9333ea;
+  }
+}
+
+.form-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background-color: #ff3c6e;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: 1.1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.form-close-btn:hover {
+  background-color: #be123c;
+  transform: scale(1.05);
+}
+
+.form-title {
+  text-align: center;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: powderblue;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 6px #9333ea, 0 0 12px #3b82f6;
+}
+
+.form-title::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(to right, #9333ea, #2563eb);
+  margin: 0.7rem auto 1.5rem auto;
+  border-radius: 4px;
+}
+
+.schedule-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.schedule-form label {
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.schedule-form input,
+.schedule-form select,
+.schedule-form textarea {
+  padding: 0.7rem 1rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 1.8px solid #cbd5e1;
+  background-color: #ffffffdd;
+  transition: all 0.3s ease;
+  width: 100%;
+  resize: vertical;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.08);
+}
+
+.schedule-form input:focus,
+.schedule-form select:focus,
+.schedule-form textarea:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
+  outline: none;
+  background-color: #fff;
+}
+
+/* Dropdown arrow */
+.schedule-form select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%204%205'%3E%3Cpath%20fill='%23444'%20d='M2%205L0%200h4z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  background-size: 10px;
+  padding-right: 2rem;
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  padding: 0.85rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(to right, #3b82f6, #9333ea);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.3);
+  transition: transform 0.25s, background 0.3s;
+}
+button[type="submit"]:hover {
+  background: linear-gradient(to right, #9333ea, #3b82f6);
+  transform: translateY(-3px);
+}
+
+.neon-button {
+  background: none;
+  border: 2px solid #00fff7;
+  color: #00fff7;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 12px 24px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-shadow: 0 0 5px #00fff7, 0 0 10px #00fff7;
+  box-shadow: 0 0 5px #00fff7, 0 0 20px #00fff7, 0 0 40px #00fff7;
+  transition: all 0.3s ease-in-out;
+}
+.neon-button:hover {
+  background-color: #00fff7;
+  color: black;
+  transform: scale(1.05);
+}
+
+.error {
+  color: #dc2626;
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+.success-message {
+  margin-top: 1rem;
+  background-color: #e0fce9;
+  border-left: 5px solid #10b981;
+  padding: 1rem;
+  color: #065f46;
+  font-weight: 500;
+  border-radius: 6px;
+}
